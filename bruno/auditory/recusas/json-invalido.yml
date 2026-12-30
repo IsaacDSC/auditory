@@ -1,0 +1,23 @@
+info:
+  name: POST audit JSON invalido
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: text
+    data: invalid-json
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true

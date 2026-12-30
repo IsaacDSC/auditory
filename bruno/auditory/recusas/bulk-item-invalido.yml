@@ -1,0 +1,45 @@
+info:
+  name: POST audit bulk com item invalido
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit/bulk"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-bulk-bad
+    - name: X-Correlation-ID
+      value: corr-bruno-bulk-bad
+  body:
+    type: json
+    data: |-
+      {
+        "events": [
+          {
+            "metadata": {
+              "key": "user:123",
+              "event_name": "user.created"
+            },
+            "data": { "n": 1 }
+          },
+          {
+            "metadata": {
+              "key": "",
+              "event_name": "user.created"
+            },
+            "data": { "n": 2 }
+          }
+        ]
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true

@@ -1,0 +1,6 @@
+name: local
+variables:
+  - name: nodeUrl
+    value: http://localhost:8080
+  - name: proxyUrl
+    value: http://localhost:8082

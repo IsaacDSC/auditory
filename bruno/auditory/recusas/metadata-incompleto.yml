@@ -1,0 +1,37 @@
+info:
+  name: POST audit sem key
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-400
+    - name: X-Correlation-ID
+      value: corr-bruno-400
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "",
+          "event_name": "user.created"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("metadata incompleto retorna 400", function () {
+          expect(res.getStatus()).to.equal(400);
+          expect(String(res.getBody())).to.include("required");
+        });
+
+settings:
+  encodeUrl: true

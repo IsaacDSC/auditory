@@ -1,0 +1,26 @@
+info:
+  name: POST manual-store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/manual-store"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("manual-store usa o mesmo merge", function () {
+          const body = bodyJson();
+          expect(res.getStatus()).to.equal(200);
+          expect(body.published).to.be.a("boolean");
+        });
+
+settings:
+  encodeUrl: true

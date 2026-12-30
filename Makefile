@@ -1,10 +1,14 @@
-.PHONY: all test lint fmt fmt-check vet build ci clean cyclo cyclo-all cognitive cognitive-high
+.PHONY: all test lint fmt fmt-check vet build ci run load clean cyclo cyclo-all cognitive cognitive-high
 
 # Default target - runs lint and tests
 all: lint test
 
 # Local checks used by the agent flow before a pull request leaves draft
 ci: fmt-check vet lint test build
+
+# Start the compose cluster for local testing
+run:
+	docker compose up -d --build
 
 # Load test against the compose cluster. Writes docs/perf/001-carga-e-custo.md
 load:

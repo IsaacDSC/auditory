@@ -1,0 +1,32 @@
+info:
+  name: proxy mascara Authorization
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{proxyUrl}}/orders"
+  headers:
+    - name: Authorization
+      value: Bearer secret
+    - name: X-Client-ID
+      value: client-bruno
+    - name: X-Request-ID
+      value: req-bruno-mask
+    - name: X-Correlation-ID
+      value: corr-bruno-mask
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("proxy conclui a chamada depois de mascarar e commitar", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(String(res.getBody())).to.include("GET /orders");
+        });
+
+docs: |-
+  O cluster nao expoe leitura. O 200 confirma que http_request e http_response foram commitados. O header Authorization entra mascarado no evento, porque APP_REPLACED_AUDIT contem authorization.
+
+settings:
+  encodeUrl: true

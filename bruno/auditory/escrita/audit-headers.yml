@@ -1,0 +1,43 @@
+info:
+  name: POST audit completa ids pelos headers
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-header
+    - name: X-Correlation-ID
+      value: corr-bruno-header
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "user:123",
+          "event_name": "user.created"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("headers completam os ids e o commit retorna 201", function () {
+          const body = bodyJson();
+          expect(res.getStatus()).to.equal(201);
+          expect(body.index).to.be.a("number");
+        });
+
+settings:
+  encodeUrl: true

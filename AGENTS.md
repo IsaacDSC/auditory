@@ -18,7 +18,7 @@ The root `main.go` is a scratch program. It is not a service entrypoint. `cmd/ec
 ```sh
 go run ./cmd/node                   # one cluster node; NODE_ID and NODE_PEERS are required
 TARGET_URL=http://localhost:8081 AUDIT_URL=http://localhost:8080 go run ./cmd/data-plane
-docker compose up -d --build        # 5 nodes, MinIO, echo, data plane
+make run                            # 5 nodes, MinIO, echo, data plane
 make load                           # Vegeta against node1; writes docs/perf/001-carga-e-custo.md
 go test -v -race ./...              # all tests (same as `make test`)
 go test ./internal/store -run TestName

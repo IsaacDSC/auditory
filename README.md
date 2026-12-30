@@ -5,7 +5,7 @@ Cluster de auditoria. Cada no em `cmd/node` replica o log com Raft. O log persis
 ## Subir
 
 ```sh
-docker compose up -d --build
+make run
 ```
 
 - No 1 HTTP: `http://localhost:8080`
@@ -13,6 +13,12 @@ docker compose up -d --build
 - MinIO: `http://localhost:9000`
 
 `POST /audit` e `POST /audit/bulk` respondem sucesso so depois do commit na maioria.
+
+So o no 1 sobe com `NODE_BOOTSTRAP=true`. Com o disco vazio, ele grava a configuracao inicial do Raft com os 5 membros de `NODE_PEERS`. Os nos 2 a 5 sobem com a flag em `false` e recebem essa configuracao pela replicacao. No restart, o log ja existe e o bootstrap nao se repete.
+
+## Bruno
+
+Abra a pasta `bruno/auditory` no Bruno e selecione o environment `local`. A collection cobre ping, escrita, reenvio, bulk, recusas, publicacao e o data plane.
 
 ## Carga
 

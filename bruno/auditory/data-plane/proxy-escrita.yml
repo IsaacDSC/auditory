@@ -1,0 +1,34 @@
+info:
+  name: proxy confirma request e response
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{proxyUrl}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Client-ID
+      value: client-bruno
+    - name: X-Request-ID
+      value: req-bruno-proxy
+    - name: X-Correlation-ID
+      value: corr-bruno-proxy
+  body:
+    type: json
+    data: |-
+      { "pedido": "A-1" }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("proxy devolve a response do eco depois dos dois commits", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(String(res.getBody())).to.include("POST /orders");
+          expect(String(res.getBody())).to.include("A-1");
+        });
+
+settings:
+  encodeUrl: true
