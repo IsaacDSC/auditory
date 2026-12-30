@@ -19,7 +19,7 @@ func setupTestDir(t *testing.T) func() {
 	}
 
 	return func() {
-		os.RemoveAll("tmp")
+		_ = os.RemoveAll("tmp")
 	}
 }
 

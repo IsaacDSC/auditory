@@ -1,6 +1,6 @@
 # 001 — Sistema distribuido de auditoria com Raft, WAL e Parquet
 
-- **Status:** Pronta para implementar
+- **Status:** Implementada
 - **Autor:** IsaacDSC
 - **Data:** 2026-12-30
 - **RFC relacionada:** [RFC 001](../rfc/001-sistema-distribuido-raft-wal-parquet.md)

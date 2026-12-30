@@ -1,52 +1,23 @@
 # auditory
 
-Serviço de coleta e armazenamento de dados de auditoria com integração a bucket.
+Cluster de auditoria. Cada no em `cmd/node` replica o log com Raft. O log persistido e o WAL. O lider publica Parquet no bucket pelo SDK S3. O data plane confirma o request e a response no cluster antes de concluir a chamada.
 
-## Arquitetura
+## Subir
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Control Plane                            │
-├─────────────────────────────────────────────────────────────────┤
-│  HTTP Handlers              │  Background Tasks                 │
-│  ───────────────            │  ─────────────────                │
-│  POST /audit                │  • Backup (S3)                    │
-│  POST /manual/backup        │  • Store (persist + cleanup)      │
-│  POST /manual/store         │  • Idempotency clear              │
-│  GET  /health               │                                   │
-└──────────────┬──────────────┴───────────────┬───────────────────┘
-               │                              │
-               ▼                              ▼
-┌──────────────────────────┐    ┌─────────────────────────────────┐
-│    Local File Store      │    │         S3 / MinIO              │
-│    (tmp/*.json)          │───▶│   audits/{key}/{date}.json      │
-│    + Idempotency (mem)   │    │   audits/{date}.json (backup)   │
-└──────────────────────────┘    └─────────────────────────────────┘
+```sh
+docker compose up -d --build
 ```
 
-## Fluxo
+- No 1 HTTP: `http://localhost:8080`
+- Data plane: `http://localhost:8082`
+- MinIO: `http://localhost:9000`
 
-1. **Recebe** evento de auditoria via `POST /audit`
-2. **Valida** idempotência (evita duplicatas)
-3. **Armazena** localmente em arquivo JSON agrupado por chave/data
-4. **Sincroniza** periodicamente com S3 (backup + store)
-5. **Limpa** dados locais antigos após persistência
+`POST /audit` e `POST /audit/bulk` respondem sucesso so depois do commit na maioria.
 
-## Estrutura
+## Carga
 
-```
-cmd/control-plane/     # Aplicação principal
-├── main.go            # Entrypoint, setup de handlers e tasks
-└── internal/
-    ├── handle/        # HTTP handlers
-    └── tasks/         # Background workers
-
-internal/
-├── audit/             # Modelo de dados (DataAudit)
-├── backup/            # Serviços de backup e auditoria
-├── cfg/               # Configuração da aplicação
-└── store/             # Persistência (file + S3)
+```sh
+make load
 ```
 
-
-<!-- Melhorar a governança -->
+O relatorio fica em `docs/perf/001-carga-e-custo.md`.

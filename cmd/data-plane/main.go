@@ -9,13 +9,19 @@ import (
 	"github.com/IsaacDSC/auditory/cmd/data-plane/internal/handle"
 	"github.com/IsaacDSC/auditory/cmd/data-plane/internal/proxy"
 	"github.com/IsaacDSC/auditory/internal/backup"
-	"github.com/IsaacDSC/auditory/internal/store"
+	"github.com/IsaacDSC/auditory/internal/cfg"
 )
 
 func main() {
+	cfg.InitConfig()
+
 	targetURL := os.Getenv("TARGET_URL")
 	if targetURL == "" {
 		log.Fatal("TARGET_URL environment variable is required")
+	}
+	auditURL := os.Getenv("AUDIT_URL")
+	if auditURL == "" {
+		log.Fatal("AUDIT_URL environment variable is required")
 	}
 
 	port := os.Getenv("PORT")
@@ -28,8 +34,7 @@ func main() {
 		log.Fatalf("invalid target URL: %v", err)
 	}
 
-	dataStore := store.NewDataFileStore()
-	onCallService := backup.NewHttpOnCallService(dataStore)
+	onCallService := backup.NewClusterOnCallService(auditURL)
 	requestHandler := handle.Request(onCallService)
 	responseHandler := handle.Response(onCallService)
 

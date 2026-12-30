@@ -19,6 +19,10 @@ type S3Client interface {
 	PutObject(ctx context.Context, params *s3.PutObjectInput, optFns ...func(*s3.Options)) (*s3.PutObjectOutput, error)
 }
 
+type ObjectStore interface {
+	PutParquet(ctx context.Context, key string, body []byte) error
+}
+
 type S3BucketStore struct {
 	bucket string
 	client S3Client
@@ -108,5 +112,25 @@ func (s3bs *S3BucketStore) Save(ctx context.Context, dataKey string, timeNow tim
 		return fmt.Errorf("failed to upload to S3: %w", err)
 	}
 
+	return nil
+}
+
+func (s3bs *S3BucketStore) PutParquet(ctx context.Context, key string, body []byte) error {
+	expiresDays := 365
+	if conf := cfg.GetConfig(); conf != nil && conf.BucketConfig.ExpiresStoreDays > 0 {
+		expiresDays = conf.BucketConfig.ExpiresStoreDays
+	}
+	expires := time.Now().UTC().Add(time.Hour * 24 * time.Duration(expiresDays))
+
+	_, err := s3bs.client.PutObject(ctx, &s3.PutObjectInput{
+		Bucket:      aws.String(s3bs.bucket),
+		Key:         aws.String(key),
+		Body:        bytes.NewReader(body),
+		ContentType: aws.String("application/vnd.apache.parquet"),
+		Expires:     aws.Time(expires),
+	})
+	if err != nil {
+		return fmt.Errorf("failed to upload parquet to S3: %w", err)
+	}
 	return nil
 }
