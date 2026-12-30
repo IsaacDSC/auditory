@@ -15,10 +15,10 @@ load:
 	docker compose up -d --build
 	go run ./cmd/load
 
-# Run all tests
+# Run tests without the load scenarios. `go test -v -race ./...` still runs them.
 test:
 	@echo "Running tests..."
-	go test -v -race ./...
+	go test -v -race -short ./...
 
 # Run linter (golangci-lint)
 lint:

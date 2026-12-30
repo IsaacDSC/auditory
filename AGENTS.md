@@ -20,11 +20,11 @@ go run ./cmd/node                   # one cluster node; NODE_ID and NODE_PEERS a
 TARGET_URL=http://localhost:8081 AUDIT_URL=http://localhost:8080 go run ./cmd/data-plane
 make run                            # 5 nodes, MinIO, echo, data plane
 make load                           # Vegeta against node1; writes docs/perf/001-carga-e-custo.md
-go test -v -race ./...              # all tests (same as `make test`)
+go test -v -race ./...              # all tests, including the load scenarios
 go test ./internal/store -run TestName
 make mocks                          # regenerate gomock files (`go generate ./...`)
 make lint                           # golangci-lint
-make ci                             # gofmt, vet, lint, test, build
+make ci                             # gofmt, vet, lint, short tests, build
 ```
 
 Local object storage uses the defaults in `internal/cfg/app.go`: endpoint `http://localhost:9000`, bucket `auditory-bucket`, access key and secret `minioadmin`, path-style addressing on.
@@ -81,7 +81,7 @@ Node handlers decode JSON with `json.NewDecoder`, answer errors with `http.Error
 
 Follow the package you are editing: table tests, `httptest` for handlers, `gomock` for handler and service dependencies, `clock.SetNow` when the assertion depends on the date.
 
-S3 unit tests inject a mock `S3Client` through `NewS3BucketStoreWithClient`. Scenario `001-29` runs `make load`, so Docker must be available for the full test suite.
+S3 unit tests inject a mock `S3Client` through `NewS3BucketStoreWithClient`. `make test` and `make ci` pass `-short`, and scenarios `001-29` and `001-30` skip in that mode. The full suite, `go test -v -race ./...`, still runs `001-29` with `make load`, so Docker must be available for that command. GitHub Actions runs `make ci` and `govulncheck` on pull requests and on pushes to `main`, and builds the Docker image. The workflow does not publish the image.
 
 Generated mocks live beside the interface (`mocks/mock_*.go`) and use `go.uber.org/mock`.
 

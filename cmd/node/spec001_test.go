@@ -314,6 +314,9 @@ func Test001_28_RestartKeepsLog(t *testing.T) {
 }
 
 func Test001_29_LoadRecordsCommittedRate(t *testing.T) {
+	if testing.Short() {
+		t.Skip("001-29: carga fora da suite curta")
+	}
 	cmd := exec.Command("make", "load")
 	cmd.Dir = repoRoot(t)
 	if out, err := cmd.CombinedOutput(); err != nil {
@@ -326,6 +329,9 @@ func Test001_29_LoadRecordsCommittedRate(t *testing.T) {
 }
 
 func Test001_30_ReportSumsObservedResources(t *testing.T) {
+	if testing.Short() {
+		t.Skip("001-30: carga fora da suite curta")
+	}
 	report := readReport(t)
 	for _, want := range []string{"CPU", "memoria", "disco", "MinIO", "total"} {
 		if !strings.Contains(report, want) {
