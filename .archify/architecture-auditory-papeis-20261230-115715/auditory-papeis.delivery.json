@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6e662a33-e631-4eb6-b9f1-a76c216c653f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-papeis-20261230-115715/candidate.json",
+  "output": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-papeis-20261230-115715/auditory-papeis.html",
+  "specification": {
+    "sha256": "965927acac37a353db81979c377338f9968b4ea92a8b6304787b274436d45617",
+    "bytes": 41493
+  },
+  "artifact": {
+    "sha256": "485fcfce6fae169b5c7abf709e70df4fefcb24bc9b34de9ff3ac7eeb28c1f17c",
+    "bytes": 828720
+  }
+}

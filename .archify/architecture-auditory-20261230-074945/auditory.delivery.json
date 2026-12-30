@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2b192ee7-229a-4342-a769-ba307f2d3ec7",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/candidate.json",
+  "output": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.html",
+  "specification": {
+    "sha256": "cb20abbb576a3b937bf1f9b3c786f2330b68014c5d5ed8999a206755801c525f",
+    "bytes": 7690
+  },
+  "artifact": {
+    "sha256": "8d7c20bc606b2700fc4f0adb26dda948995e8e809f730385e4816fb6f7c990d4",
+    "bytes": 824909
+  }
+}

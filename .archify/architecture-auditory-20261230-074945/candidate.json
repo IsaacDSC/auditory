@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Auditory audit collection",
+    "locale": "en",
+    "output": ".archify/architecture-auditory-20261230-074945/auditory.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:IsaacDSC/auditory.git",
+      "revision": "6e15d3d37a8b4b983a461520d9b08bef7bd634fa",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "traffic",
+      "type": "external",
+      "label": "Service traffic",
+      "sublabel": "Inbound HTTP",
+      "pos": [40, 48],
+      "size": [140, 64],
+      "sources": [
+        { "path": "cmd/data-plane/main.go", "line": 36, "end_line": 39, "label": "Proxy listener" },
+        { "path": "cmd/data-plane/internal/proxy/server.go", "line": 49, "end_line": 50, "label": "ServeHTTP" }
+      ]
+    },
+    {
+      "id": "dataPlane",
+      "type": "backend",
+      "label": "Data plane",
+      "sublabel": "Reverse proxy",
+      "tag": "PORT",
+      "pos": [280, 42],
+      "size": [176, 76],
+      "sources": [
+        { "path": "cmd/data-plane/main.go", "line": 15, "end_line": 41, "label": "Data-plane entry" },
+        { "path": "cmd/data-plane/internal/proxy/server.go", "line": 53, "end_line": 103, "label": "Audit request and response" },
+        { "path": "internal/backup/http_on_call.go", "line": 70, "end_line": 104, "label": "Pair and persist" }
+      ]
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Target service",
+      "sublabel": "TARGET_URL",
+      "pos": [580, 48],
+      "size": [150, 64],
+      "sources": [
+        { "path": "cmd/data-plane/main.go", "line": 16, "end_line": 27, "label": "Required target" },
+        { "path": "cmd/data-plane/internal/proxy/server.go", "line": 53, "end_line": 56, "label": "Forward host" }
+      ]
+    },
+    {
+      "id": "dpFiles",
+      "type": "database",
+      "label": "Proxy audit files",
+      "sublabel": "tmp/<key>.json",
+      "pos": [280, 176],
+      "size": [176, 64],
+      "sources": [
+        { "path": "internal/store/data_file_store.go", "line": 21, "end_line": 23, "label": "File path" },
+        { "path": "internal/store/data_file_store.go", "line": 49, "end_line": 85, "label": "Upsert JSON" },
+        { "path": "internal/backup/http_on_call.go", "line": 92, "end_line": 104, "label": "Write after response" }
+      ]
+    },
+    {
+      "id": "callers",
+      "type": "external",
+      "label": "Audit callers",
+      "sublabel": "HTTP clients",
+      "pos": [40, 330],
+      "size": [140, 64],
+      "sources": [
+        { "path": "cmd/control-plane/internal/handle/audit_store.go", "line": 19, "end_line": 35, "label": "POST /audit" },
+        { "path": "cmd/control-plane/main.go", "line": 46, "end_line": 50, "label": "HTTP routes" }
+      ]
+    },
+    {
+      "id": "control",
+      "type": "backend",
+      "label": "Control plane",
+      "sublabel": "HTTP and tasks",
+      "tag": "APP_PORT",
+      "pos": [280, 318],
+      "size": [176, 88],
+      "sources": [
+        { "path": "cmd/control-plane/main.go", "line": 29, "end_line": 59, "label": "Wire store and tasks" },
+        { "path": "cmd/control-plane/internal/handle/audit_store.go", "line": 19, "end_line": 48, "label": "Accept audit" },
+        { "path": "internal/backup/bucket_backup.go", "line": 37, "end_line": 101, "label": "Backup and store" }
+      ]
+    },
+    {
+      "id": "cpFiles",
+      "type": "database",
+      "label": "Control audit files",
+      "sublabel": "tmp/<key>.json",
+      "pos": [580, 328],
+      "size": [168, 68],
+      "sources": [
+        { "path": "internal/store/data_file_store.go", "line": 21, "end_line": 23, "label": "File path" },
+        { "path": "internal/backup/file_audit.go", "line": 42, "end_line": 47, "label": "Save after dedupe" },
+        { "path": "internal/store/data_file_store.go", "line": 135, "end_line": 152, "label": "Read all for sync" }
+      ]
+    },
+    {
+      "id": "objectStore",
+      "type": "cloud",
+      "label": "S3 or MinIO",
+      "sublabel": "auditory-bucket",
+      "tag": "BUCKET_ENDPOINT",
+      "pos": [580, 468],
+      "size": [168, 68],
+      "sources": [
+        { "path": "internal/store/s3_bucket_store.go", "line": 36, "end_line": 58, "label": "S3 client" },
+        { "path": "internal/store/s3_bucket_store.go", "line": 73, "end_line": 110, "label": "PutObject keys" },
+        { "path": "internal/cfg/app.go", "line": 27, "end_line": 36, "label": "Bucket defaults" }
+      ]
+    },
+    {
+      "id": "idempotency",
+      "type": "database",
+      "label": "Idempotency map",
+      "sublabel": "In-memory TTL",
+      "pos": [280, 478],
+      "size": [176, 64],
+      "sources": [
+        { "path": "internal/store/mem_idempotency.go", "line": 10, "end_line": 26, "label": "Memory store" },
+        { "path": "internal/backup/file_audit.go", "line": 36, "end_line": 47, "label": "Reject duplicate" },
+        { "path": "cmd/control-plane/internal/tasks/idempotency_clear.go", "line": 14, "end_line": 26, "label": "Periodic reset" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Control plane process",
+      "wraps": ["control", "idempotency"],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    { "id": "traffic-to-proxy", "from": "traffic", "to": "dataPlane", "label": "HTTP", "variant": "emphasis" },
+    { "id": "proxy-to-target", "from": "dataPlane", "to": "target", "label": "forward", "variant": "emphasis" },
+    { "id": "proxy-to-files", "from": "dataPlane", "to": "dpFiles", "label": "write JSON", "fromSide": "bottom", "toSide": "top" },
+    { "id": "callers-to-control", "from": "callers", "to": "control", "label": "POST /audit", "variant": "emphasis" },
+    { "id": "control-to-files", "from": "control", "to": "cpFiles", "label": "write JSON", "variant": "emphasis" },
+    { "id": "control-to-idem", "from": "control", "to": "idempotency", "label": "dedupe", "variant": "security", "fromSide": "bottom", "toSide": "top" },
+    { "id": "control-to-s3", "from": "control", "to": "objectStore", "label": "PutObject", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Control plane",
+      "items": [
+        "POST /audit requires key, event_name, X-Request-ID, and X-Correlation-ID; a live idempotency key returns 409.",
+        "Also serves POST /manual-backup, POST /manual-store, and GET /ping. No handler checks credentials.",
+        "Backup runs every 30m and uploads audits/<date>.json without deleting local files. Store ticks hourly but runs only at 00:00:00 UTC, writes audits/<key>/<prior-day>.json, then removes files that lack that date."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Data plane",
+      "items": [
+        "The proxy forwards to TARGET_URL, keeps the request in memory, and writes one http_audit record after the response.",
+        "Audit callback errors are logged; the proxied response is still returned. This process never calls the control plane or S3.",
+        "main does not call cfg.InitConfig, so header and query redaction is skipped while config is nil. Both processes default to port 8080."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Local files and bucket",
+      "items": [
+        "Each process writes tmp/<key>.json in its own working directory. Nothing in the repo mounts those directories together.",
+        "docker-compose starts MinIO on port 9000 and creates bucket auditory-bucket. Default endpoint is http://localhost:9000.",
+        "Backup objects expire after 2 days; stored objects expire after 365 days. The idempotency TTL defaults to 1m and expired keys are cleared every 1m."
+      ]
+    }
+  ]
+}

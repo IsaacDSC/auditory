@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+    "sha256": "e8e2f192d68a283861ec1dcd0ddde191c130cbb2a7466d568da4fc2f5d33fc18",
+    "bytes": 42708
+  },
+  "artifact": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+    "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+    "bytes": 837017
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.finalize.json",
+    "summaryReceipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.finalize-summary.json",
+    "browserCheckReceipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "checkedAt": "2026-12-30T10:51:12.785Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.1.0 → 3.5.0. A previous check at 2026-12-30T10:51:12.785Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7614
+}

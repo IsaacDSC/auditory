@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "83f416c4-1fb8-4c28-94da-7ac3c4e1a893",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Users/isaacdsc/Projects/auditory/.archify/dataflow-auditory-20261230-075907/candidate.json",
+  "output": "/Users/isaacdsc/Projects/auditory/.archify/dataflow-auditory-20261230-075907/auditory-dataflow.html",
+  "specification": {
+    "sha256": "48603d4ff465be65de534facdb10b63292ddae31d61ea5ac48e81a4105dd5790",
+    "bytes": 41480
+  },
+  "artifact": {
+    "sha256": "35b2f87624d916d4f09ac510b58cd876eefa7c72bc4f4b7176e077d884eaa452",
+    "bytes": 825265
+  }
+}
