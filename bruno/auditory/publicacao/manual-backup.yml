@@ -1,0 +1,30 @@
+info:
+  name: POST manual-backup
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/manual-backup"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("merge manual responde 200", function () {
+          const body = bodyJson();
+          expect(res.getStatus()).to.equal(200);
+          expect(body.published).to.be.a("boolean");
+          if (body.published) {
+            expect(body.object).to.match(/^audits\/\d+-\d+\.parquet$/);
+            expect(body.last_index).to.be.at.least(body.first_index);
+          }
+        });
+
+settings:
+  encodeUrl: true

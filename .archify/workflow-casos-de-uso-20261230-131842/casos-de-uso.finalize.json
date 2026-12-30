@@ -1,0 +1,1526 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T16:20:40.110Z",
+  "specification": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+    "sha256": "e8e2f192d68a283861ec1dcd0ddde191c130cbb2a7466d568da4fc2f5d33fc18",
+    "bytes": 42708
+  },
+  "artifact": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+    "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+    "bytes": 837017
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/isaacdsc/.nvm/versions/node/v22.20.0/bin/node",
+        "/Users/isaacdsc/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/isaacdsc/Projects/auditory",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e8e2f192d68a283861ec1dcd0ddde191c130cbb2a7466d568da4fc2f5d33fc18",
+          "bytes": 42708
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 445,
+      "command": [
+        "/Users/isaacdsc/.nvm/versions/node/v22.20.0/bin/node",
+        "/Users/isaacdsc/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/isaacdsc/Projects/auditory",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "9f909727-b858-4dae-9dd6-b75313b804b1",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+        "output": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "specification": {
+          "sha256": "e8e2f192d68a283861ec1dcd0ddde191c130cbb2a7466d568da4fc2f5d33fc18",
+          "bytes": 42708
+        },
+        "artifact": {
+          "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+          "bytes": 837017
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "git@github.com:IsaacDSC/auditory",
+          "revision": "42da4d6c763198242abbe7677bfe53213b68d2a2",
+          "references": 23,
+          "linkMode": "local-only"
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 125,
+      "command": [
+        "/Users/isaacdsc/.nvm/versions/node/v22.20.0/bin/node",
+        "/Users/isaacdsc/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "artifact": {
+          "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+          "bytes": 837017
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 62.4,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.181268882175226,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 38,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "recusaReq"
+            },
+            "minimumSourceTextPx": 6.6,
+            "minimumProjectedTextPx": 6.181268882175226,
+            "semanticTextCount": 37
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "9f909727-b858-4dae-9dd6-b75313b804b1"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 6870,
+      "command": [
+        "/Users/isaacdsc/.nvm/versions/node/v22.20.0/bin/node",
+        "/Users/isaacdsc/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "9f909727-b858-4dae-9dd6-b75313b804b1",
+        "artifact": {
+          "path": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+          "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+          "bytes": 837017
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Users/isaacdsc/Library/Caches/ms-playwright/chromium-1140/chrome-mac/Chromium.app/Contents/MacOS/Chromium"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 732,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 152,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 53,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 144,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 144,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1464,
+              "diagramWidth": 1434,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 162,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 56,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 153,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 153,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1611,
+              "diagramWidth": 1581,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 108,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 169,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 169,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1017,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 211,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 128,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 9
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 200,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 200,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 732,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 152,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 53,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 144,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 144,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1464,
+              "diagramWidth": 1434,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 162,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 56,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 153,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 153,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1611,
+              "diagramWidth": 1581,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 108,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 169,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 169,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1017,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 211,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 128,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 9
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 200,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 200,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 732,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 152,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 53,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 144,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 144,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 70,
+                  "spaceAboveNodesPx": 57,
+                  "spaceBelowNodesPx": 16
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1464,
+              "diagramWidth": 1434,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 162,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 56,
+                  "spaceBelowNodesPx": 7
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 153,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 153,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 75,
+                  "spaceAboveNodesPx": 61,
+                  "spaceBelowNodesPx": 17
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1611,
+              "diagramWidth": 1581,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 178,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 108,
+                  "spaceAboveNodesPx": 62,
+                  "spaceBelowNodesPx": 8
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 169,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 169,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 83,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 19
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1017,
+                "cardsPx": 0,
+                "viewBoxHeight": 540
+              },
+              "viewBoxWidth": 993,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 211,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "cliente",
+                    "proxy",
+                    "commitReq",
+                    "destino",
+                    "commitResp",
+                    "entrega"
+                  ],
+                  "nodeSpanPx": 128,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 9
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 200,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "recusaReq",
+                    "recusaResp"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 200,
+                  "nodeCount": 5,
+                  "nodeIds": [
+                    "app",
+                    "evento",
+                    "post",
+                    "commitDireto",
+                    "ok"
+                  ],
+                  "nodeSpanPx": 98,
+                  "spaceAboveNodesPx": 79,
+                  "spaceBelowNodesPx": 23
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.6,
+              "minimumProjectedNonEdgeTextPx": 6.6,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "serviço não é chamado",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "recusaReq"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "casos-de-uso.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.finalize.json",
+    "summaryReceipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.finalize-summary.json",
+    "browserCheckReceipt": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-30T16:20:47.725Z",
+  "durationMs": 7614,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "checkedAt": "2026-12-30T10:51:12.785Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.1.0 → 3.5.0. A previous check at 2026-12-30T10:51:12.785Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+  }
+}

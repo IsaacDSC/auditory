@@ -12,6 +12,17 @@ type GeneralConfig struct {
 	AppConfig    AppConfig    `env-prefix:"APP_"`
 	BucketConfig BucketConfig `env-prefix:"BUCKET_"`
 	TasksConfig  TasksConfig  `env-prefix:"TASKS_"`
+	NodeConfig   NodeConfig   `env-prefix:"NODE_"`
+}
+
+type NodeConfig struct {
+	ID        string `env:"ID"`
+	HTTPAddr  string `env:"HTTP_ADDR" env-default:":8080"`
+	RaftAddr  string `env:"RAFT_ADDR" env-default:":7000"`
+	GRPCAddr  string `env:"GRPC_ADDR" env-default:":7100"`
+	Peers     string `env:"PEERS"`
+	DataDir   string `env:"DATA_DIR" env-default:"data"`
+	Bootstrap bool   `env:"BOOTSTRAP" env-default:"false"`
 }
 
 type AppConfig struct {
@@ -40,6 +51,8 @@ type TasksConfig struct {
 	IdempotencyClearPeriod time.Duration `env:"IDEMPOTENCY_CLEAR_PERIOD" env-default:"1m"`
 	BackupPeriod           time.Duration `env:"BACKUP_PERIOD" env-default:"30m"`
 	StorePeriod            time.Duration `env:"STORE_PERIOD" env-default:"1h"`
+	MergePeriod            time.Duration `env:"MERGE_PERIOD" env-default:"30s"`
+	MergeBytes             int           `env:"MERGE_BYTES" env-default:"8388608"`
 }
 
 var (

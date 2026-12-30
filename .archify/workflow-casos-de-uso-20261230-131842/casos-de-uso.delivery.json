@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9f909727-b858-4dae-9dd6-b75313b804b1",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/candidate.json",
+  "output": "/Users/isaacdsc/Projects/auditory/.archify/workflow-casos-de-uso-20261230-131842/casos-de-uso.html",
+  "specification": {
+    "sha256": "e8e2f192d68a283861ec1dcd0ddde191c130cbb2a7466d568da4fc2f5d33fc18",
+    "bytes": 42708
+  },
+  "artifact": {
+    "sha256": "50abe4da6bc37c04bc711c8525ff13ce5e21429d08822af9ebf271de5895f2a4",
+    "bytes": 837017
+  }
+}

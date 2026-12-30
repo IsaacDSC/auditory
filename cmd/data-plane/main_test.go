@@ -14,12 +14,11 @@ import (
 	"time"
 
 	"github.com/IsaacDSC/auditory/internal/cfg"
-	"github.com/IsaacDSC/auditory/internal/store"
 )
 
 func TestDataPlaneIntegration(t *testing.T) {
 	// Limpar dados anteriores
-	os.Remove("tmp/test-client.json")
+	_ = os.Remove("tmp/test-client.json")
 
 	// Setup config
 	cfg.SetConfig(&cfg.GeneralConfig{
@@ -33,12 +32,20 @@ func TestDataPlaneIntegration(t *testing.T) {
 		body, _ := io.ReadAll(r.Body)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(map[string]any{
+		_ = json.NewEncoder(w).Encode(map[string]any{
 			"status": "ok",
 			"echo":   string(body),
 		})
 	}))
 	defer targetServer.Close()
+
+	auditHits := 0
+	auditServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		auditHits++
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"index":1}`))
+	}))
+	defer auditServer.Close()
 
 	// Step 2: Compilar e startar o data-plane
 	proxyPort := "19090"
@@ -55,6 +62,7 @@ func TestDataPlaneIntegration(t *testing.T) {
 	cmd.Dir = "." // Rodar no diretório do teste
 	cmd.Env = append(os.Environ(),
 		"TARGET_URL="+targetServer.URL,
+		"AUDIT_URL="+auditServer.URL,
 		"PORT="+proxyPort,
 	)
 	cmd.Stdout = os.Stdout
@@ -63,7 +71,7 @@ func TestDataPlaneIntegration(t *testing.T) {
 	if err := cmd.Start(); err != nil {
 		t.Fatalf("failed to start data-plane: %v", err)
 	}
-	defer cmd.Process.Kill()
+	defer func() { _ = cmd.Process.Kill() }()
 
 	// Aguardar o servidor estar pronto
 	proxyURL := "http://localhost:" + proxyPort
@@ -85,31 +93,16 @@ func TestDataPlaneIntegration(t *testing.T) {
 		if err != nil {
 			t.Fatalf("request %d failed: %v", i, err)
 		}
-		resp.Body.Close()
+		_ = resp.Body.Close()
 
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("request %d: expected 200, got %d", i, resp.StatusCode)
 		}
 	}
 
-	// Verificar dados auditados
-	time.Sleep(100 * time.Millisecond)
-	dataStore := store.NewDataFileStore()
-	data, err := dataStore.Get(t.Context(), store.Key(clientID))
-	if err != nil {
-		t.Fatalf("failed to get audit data: %v", err)
+	if auditHits < 20 {
+		t.Errorf("expected at least 20 cluster commits, got %d", auditHits)
 	}
-
-	total := 0
-	for _, records := range data {
-		total += len(records)
-	}
-
-	if total != 10 {
-		t.Errorf("expected 10 audit records, got %d", total)
-	}
-
-	t.Logf("Total audited records: %d", total)
 }
 
 func waitForServer(t *testing.T, url string, timeout time.Duration) {
@@ -118,7 +111,7 @@ func waitForServer(t *testing.T, url string, timeout time.Duration) {
 	for time.Now().Before(deadline) {
 		resp, err := http.Get(url)
 		if err == nil {
-			resp.Body.Close()
+			_ = resp.Body.Close()
 			return
 		}
 		time.Sleep(100 * time.Millisecond)

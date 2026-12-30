@@ -92,7 +92,7 @@ func (dfs *DataFileStore) getInternal(key Key) (Data, error) {
 	if err != nil {
 		return Data{}, err
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	var data Data
 	err = json.NewDecoder(file).Decode(&data)
@@ -117,7 +117,7 @@ func (dfs *DataFileStore) Get(ctx context.Context, key Key) (Data, error) {
 	if err != nil {
 		return Data{}, err
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	var data Data
 	err = json.NewDecoder(file).Decode(&data)
@@ -167,7 +167,7 @@ func (dfs *DataFileStore) DeleteAfterDay(ctx context.Context, timeNow time.Time)
 
 		var data Data
 		err = json.NewDecoder(file).Decode(&data)
-		file.Close()
+		_ = file.Close()
 		if err != nil {
 			// If file is empty, skip it
 			if errors.Is(err, io.EOF) {

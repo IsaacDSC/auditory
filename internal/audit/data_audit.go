@@ -19,9 +19,17 @@ type MetadataAudit struct {
 }
 
 func (m MetadataAudit) Validate() error {
-	for _, field := range []string{m.Key, m.EventName, m.RequestID, m.CorrelationID} {
-		if field == "" {
-			return fmt.Errorf("field %s is required", field)
+	for _, field := range []struct {
+		name  string
+		value string
+	}{
+		{"key", m.Key},
+		{"event_name", m.EventName},
+		{"request_id", m.RequestID},
+		{"correlation_id", m.CorrelationID},
+	} {
+		if field.value == "" {
+			return fmt.Errorf("field %s is required", field.name)
 		}
 	}
 	return nil

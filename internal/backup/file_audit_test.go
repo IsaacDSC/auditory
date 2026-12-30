@@ -15,11 +15,11 @@ func TestFileAudit_Save(t *testing.T) {
 	fixedTime := time.Date(2025, 1, 15, 10, 0, 0, 0, time.UTC)
 
 	tests := []struct {
-		name                 string
-		input                audit.DataAudit
-		setupMocks           func(auditStore *mocks.MockAuditStore, idempotencyStore *mocks.MockIdempotencyStore)
-		expectedIdempotency  string
-		expectedError        error
+		name                string
+		input               audit.DataAudit
+		setupMocks          func(auditStore *mocks.MockAuditStore, idempotencyStore *mocks.MockIdempotencyStore)
+		expectedIdempotency string
+		expectedError       error
 	}{
 		{
 			name: "success - save new audit data",

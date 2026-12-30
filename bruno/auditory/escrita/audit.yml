@@ -1,0 +1,51 @@
+info:
+  name: POST audit
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-1
+    - name: X-Correlation-ID
+      value: corr-bruno-1
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "user:123",
+          "event_name": "user.created",
+          "request_id": "req-bruno-1",
+          "correlation_id": "corr-bruno-1",
+          "event_at": "2026-12-30T12:00:00Z"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("escrita commitada retorna 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+
+        test("escrita devolve o index do commit", function () {
+          const body = bodyJson();
+          expect(body.index).to.be.a("number");
+          expect(body.index).to.be.above(0);
+          bru.setVar("ultimoIndex", body.index);
+        });
+
+settings:
+  encodeUrl: true

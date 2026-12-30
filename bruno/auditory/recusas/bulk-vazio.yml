@@ -1,0 +1,24 @@
+info:
+  name: POST audit bulk vazio
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{nodeUrl}}/audit/bulk"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      { "events": [] }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true

@@ -2,12 +2,13 @@ package ctxkey
 
 import "context"
 
-var RequestIDCtxKey = struct{}{}
+type requestIDKey struct{}
 
 func SetRequestID(ctx context.Context, requestID string) context.Context {
-	return context.WithValue(ctx, RequestIDCtxKey, requestID)
+	return context.WithValue(ctx, requestIDKey{}, requestID)
 }
 
 func RequestID(ctx context.Context) string {
-	return ctx.Value(RequestIDCtxKey).(string)
+	value, _ := ctx.Value(requestIDKey{}).(string)
+	return value
 }

@@ -1,15 +1,20 @@
 package backup
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
+	"net/http"
 	"net/url"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/IsaacDSC/auditory/internal/audit"
 	"github.com/IsaacDSC/auditory/internal/cfg"
+	"github.com/IsaacDSC/auditory/pkg/clock"
 	"github.com/IsaacDSC/auditory/pkg/ctxkey"
 	"github.com/IsaacDSC/auditory/pkg/mu"
 )
@@ -26,6 +31,8 @@ type HttpAuditStore interface {
 
 type HttpOnCallService struct {
 	store         HttpAuditStore
+	auditURL      string
+	client        *http.Client
 	memEventStore map[string]audit.RequestAudit
 	mu            mu.MutexByKey
 }
@@ -33,6 +40,15 @@ type HttpOnCallService struct {
 func NewHttpOnCallService(store HttpAuditStore) *HttpOnCallService {
 	return &HttpOnCallService{
 		store:         store,
+		memEventStore: make(map[string]audit.RequestAudit),
+		mu:            make(mu.MutexByKey),
+	}
+}
+
+func NewClusterOnCallService(auditURL string) *HttpOnCallService {
+	return &HttpOnCallService{
+		auditURL:      strings.TrimRight(auditURL, "/"),
+		client:        &http.Client{Timeout: 6 * time.Second},
 		memEventStore: make(map[string]audit.RequestAudit),
 		mu:            make(mu.MutexByKey),
 	}
@@ -64,11 +80,29 @@ func (h *HttpOnCallService) EnqueueRequest(ctx context.Context, input audit.Requ
 	input.Query = sanitizeQueryParams(input.Query)
 	h.memEventStore[requestID] = input
 
-	return nil
+	if h.auditURL == "" {
+		return nil
+	}
+
+	return h.postAudit(ctx, audit.DataAudit{
+		Metadata: audit.MetadataAudit{
+			Key:           clientID,
+			EventName:     "http_request",
+			RequestID:     requestID,
+			CorrelationID: correlationID,
+			EventAt:       clock.Now(),
+		},
+		Data: map[string]any{
+			"method":  input.Method,
+			"path":    input.Path,
+			"query":   input.Query,
+			"headers": input.Headers,
+			"body":    input.Body,
+		},
+	})
 }
 
 func (h *HttpOnCallService) EnqueueResponse(ctx context.Context, input audit.ResponseAudit) error {
-	// Extrair valores dos headers do request original
 	clientID, err := getValue(input.RequestHeaders, XClientID)
 	if err != nil {
 		clientID = "unknown"
@@ -89,28 +123,72 @@ func (h *HttpOnCallService) EnqueueResponse(ctx context.Context, input audit.Res
 		correlationID = "unknown"
 	}
 
-	if err := h.store.Upsert(ctx, audit.DataAudit{
+	event := audit.DataAudit{
 		Metadata: audit.MetadataAudit{
 			Key:           clientID,
-			EventName:     "http_audit",
+			EventName:     "http_response",
 			RequestID:     requestID,
 			CorrelationID: correlationID,
+			EventAt:       clock.Now(),
 		},
-		Data: audit.HttpAudit{
-			Request:  request,
-			Response: input,
+		Data: map[string]any{
+			"status_code": input.StatusCode,
+			"headers":     input.Headers,
+			"body":        input.Body,
 		},
-	}); err != nil {
-		return fmt.Errorf("failed to save data: %w", err)
 	}
 
-	delete(h.memEventStore, clientID)
+	if h.auditURL == "" {
+		if err := h.store.Upsert(ctx, audit.DataAudit{
+			Metadata: audit.MetadataAudit{
+				Key:           clientID,
+				EventName:     "http_audit",
+				RequestID:     requestID,
+				CorrelationID: correlationID,
+			},
+			Data: audit.HttpAudit{
+				Request:  request,
+				Response: input,
+			},
+		}); err != nil {
+			return fmt.Errorf("failed to save data: %w", err)
+		}
+		delete(h.memEventStore, requestID)
+		return nil
+	}
 
+	if err := h.postAudit(ctx, event); err != nil {
+		return err
+	}
+	delete(h.memEventStore, requestID)
+	return nil
+}
+
+func (h *HttpOnCallService) postAudit(ctx context.Context, event audit.DataAudit) error {
+	payload, err := json.Marshal(event)
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, h.auditURL+"/audit", bytes.NewReader(payload))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set(XRequestID, event.Metadata.RequestID)
+	req.Header.Set(XCorrelationID, event.Metadata.CorrelationID)
+
+	resp, err := h.client.Do(req)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusCreated {
+		return fmt.Errorf("audit commit failed")
+	}
 	return nil
 }
 
 func getValue(headers map[string][]string, headerKey string) (string, error) {
-	// Busca case-insensitive para headers HTTP
 	for key, values := range headers {
 		if strings.EqualFold(key, headerKey) {
 			if len(values) > 0 {
@@ -143,16 +221,16 @@ func sanitizeQueryParams(queryParams string) string {
 	}
 	listReplacements := strings.Split(strings.ToLower(conf.AppConfig.ReplacedAudit), ",")
 
-	queryUrl, err := url.Parse(queryParams)
+	values, err := url.ParseQuery(queryParams)
 	if err != nil {
 		log.Printf("failed to parse query params: %v", err)
 		return ""
 	}
 
-	for key, value := range queryUrl.Query() {
-		if slices.Contains(listReplacements, strings.ToLower(key)) {
-			queryUrl.Query()[key] = []string{strings.Repeat("*", len(value[0]))}
+	for key, value := range values {
+		if slices.Contains(listReplacements, strings.ToLower(key)) && len(value) > 0 {
+			values.Set(key, strings.Repeat("*", len(value[0])))
 		}
 	}
-	return queryUrl.String()
+	return values.Encode()
 }

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/candidate.json",
+    "sha256": "cb20abbb576a3b937bf1f9b3c786f2330b68014c5d5ed8999a206755801c525f",
+    "bytes": 7690
+  },
+  "artifact": {
+    "path": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.html",
+    "sha256": "8d7c20bc606b2700fc4f0adb26dda948995e8e809f730385e4816fb6f7c990d4",
+    "bytes": 824909
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "Chrome or Chromium is unavailable. Set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome or Chromium executable and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.finalize.json",
+    "summaryReceipt": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.finalize-summary.json",
+    "browserCheckReceipt": "/Users/isaacdsc/Projects/auditory/.archify/architecture-auditory-20261230-074945/auditory.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "checkedAt": "2026-12-30T10:51:12.785Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.1.0 → 3.5.0. A previous check at 2026-12-30T10:51:12.785Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 727
+}

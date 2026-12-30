@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9baaf716-3eb2-44c4-90ab-852667931d70",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/isaacdsc/Projects/auditory/.archify/sequence-data-plane-uso-20261230-124300/candidate.json",
+  "output": "/Users/isaacdsc/Projects/auditory/.archify/sequence-data-plane-uso-20261230-124300/data-plane-uso.html",
+  "specification": {
+    "sha256": "0d2d9e76c025dc03c03118c331bcb36a6555fdd80d065f45f33519ca396f63fb",
+    "bytes": 39232
+  },
+  "artifact": {
+    "sha256": "46ac324feda5a77cccb0a8e8d5ba4019e6d0fef2edb263b1ff824ada5375edbe",
+    "bytes": 821528
+  }
+}

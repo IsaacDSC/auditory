@@ -1,8 +1,7 @@
-version: '3.8'
-
 services:
   minio:
-    image: minio/minio:latest
+    image: chainguard/minio:latest
+    user: "0:0"
     container_name: auditory-minio
     ports:
       - "9000:9000"
@@ -13,6 +12,8 @@ services:
     volumes:
       - minio_data:/data
     command: server /data --console-address ":9001"
+    cpus: 0.5
+    mem_limit: 512m
     healthcheck:
       test: ["CMD", "mc", "ready", "local"]
       interval: 5s
@@ -20,7 +21,8 @@ services:
       retries: 5
 
   minio-init:
-    image: minio/mc:latest
+    image: chainguard/minio:latest
+    user: "0:0"
     container_name: auditory-minio-init
     depends_on:
       minio:
@@ -29,9 +31,101 @@ services:
       /bin/sh -c "
       mc alias set local http://minio:9000 minioadmin minioadmin;
       mc mb local/auditory-bucket --ignore-existing;
-      mc anonymous set public local/auditory-bucket;
       echo 'Bucket created successfully';
       "
 
+  node1: &node
+    build: .
+    command: ["/node"]
+    cpus: 0.5
+    mem_limit: 512m
+    environment: &nodeenv
+      NODE_ID: node1
+      NODE_HTTP_ADDR: ":8080"
+      NODE_RAFT_ADDR: ":7000"
+      NODE_GRPC_ADDR: ":7100"
+      NODE_DATA_DIR: /data
+      NODE_BOOTSTRAP: "true"
+      NODE_PEERS: "node1=node1:7000=node1:7100,node2=node2:7000=node2:7100,node3=node3:7000=node3:7100,node4=node4:7000=node4:7100,node5=node5:7000=node5:7100"
+      BUCKET_ENDPOINT: http://minio:9000
+      BUCKET_NAME: auditory-bucket
+      BUCKET_ACCESS_KEY_ID: minioadmin
+      BUCKET_SECRET_ACCESS_KEY: minioadmin
+      BUCKET_USE_PATH_STYLE: "true"
+    volumes:
+      - node1_data:/data
+    ports:
+      - "8080:8080"
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+
+  node2:
+    <<: *node
+    environment:
+      <<: *nodeenv
+      NODE_ID: node2
+      NODE_BOOTSTRAP: "false"
+    volumes:
+      - node2_data:/data
+    ports: []
+
+  node3:
+    <<: *node
+    environment:
+      <<: *nodeenv
+      NODE_ID: node3
+      NODE_BOOTSTRAP: "false"
+    volumes:
+      - node3_data:/data
+    ports: []
+
+  node4:
+    <<: *node
+    environment:
+      <<: *nodeenv
+      NODE_ID: node4
+      NODE_BOOTSTRAP: "false"
+    volumes:
+      - node4_data:/data
+    ports: []
+
+  node5:
+    <<: *node
+    environment:
+      <<: *nodeenv
+      NODE_ID: node5
+      NODE_BOOTSTRAP: "false"
+    volumes:
+      - node5_data:/data
+    ports: []
+
+  echo:
+    build: .
+    command: ["/echo"]
+    environment:
+      PORT: "8080"
+    expose:
+      - "8080"
+
+  data-plane:
+    build: .
+    command: ["/data-plane"]
+    environment:
+      TARGET_URL: http://echo:8080
+      AUDIT_URL: http://node1:8080
+      PORT: "8080"
+      APP_REPLACED_AUDIT: authorization
+    ports:
+      - "8082:8080"
+    depends_on:
+      - node1
+      - echo
+
 volumes:
   minio_data:
+  node1_data:
+  node2_data:
+  node3_data:
+  node4_data:
+  node5_data:

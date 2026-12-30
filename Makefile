@@ -1,7 +1,19 @@
-.PHONY: all test lint fmt vet clean cyclo cyclo-all cognitive cognitive-high
+.PHONY: all test lint fmt fmt-check vet build ci run load clean cyclo cyclo-all cognitive cognitive-high
 
 # Default target - runs lint and tests
 all: lint test
+
+# Local checks used by the agent flow before a pull request leaves draft
+ci: fmt-check vet lint test build
+
+# Start the compose cluster for local testing
+run:
+	docker compose up -d --build
+
+# Load test against the compose cluster. Writes docs/perf/001-carga-e-custo.md
+load:
+	docker compose up -d --build
+	go run ./cmd/load
 
 # Run all tests
 test:
@@ -11,17 +23,32 @@ test:
 # Run linter (golangci-lint)
 lint:
 	@echo "Running linter..."
-	golangci-lint run ./...
+	GOTOOLCHAIN=go1.26.0 golangci-lint run ./...
 
 # Format code
 fmt:
 	@echo "Formatting code..."
 	go fmt ./...
 
+# Fail when a Go file is not gofmt-clean
+fmt-check:
+	@echo "Checking gofmt..."
+	@fmt_out="$$(gofmt -l .)"; \
+	if [ -n "$$fmt_out" ]; then \
+		echo "Unformatted files:"; \
+		echo "$$fmt_out"; \
+		exit 1; \
+	fi
+
 # Run go vet
 vet:
 	@echo "Running go vet..."
 	go vet ./...
+
+# Build every package
+build:
+	@echo "Building..."
+	go build ./...
 
 # Run tests with coverage
 coverage:
