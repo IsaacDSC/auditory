@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{nodeUrl}}/manual-store"
+  url: "http://node1:8080/manual-store"
 
 runtime:
   scripts:

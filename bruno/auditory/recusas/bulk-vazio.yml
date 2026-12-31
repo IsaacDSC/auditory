@@ -6,6 +6,10 @@ info:
 http:
   method: POST
   url: "{{nodeUrl}}/audit/bulk"
+  auth:
+    type: basic
+    username: "{{controlUser}}"
+    password: "{{controlPass}}"
   headers:
     - name: Content-Type
       value: application/json

@@ -54,8 +54,7 @@ services:
       BUCKET_USE_PATH_STYLE: "true"
     volumes:
       - node1_data:/data
-    ports:
-      - "8080:8080"
+    ports: []
     depends_on:
       minio-init:
         condition: service_completed_successfully
@@ -107,6 +106,24 @@ services:
       PORT: "8080"
     expose:
       - "8080"
+
+  control-plane:
+    build: .
+    command: ["/control-plane"]
+    cpus: 0.5
+    mem_limit: 512m
+    environment:
+      PORT: "8080"
+      CONTROL_PROJECTS: '{"local":[{"user":"local","pass":"local"}]}'
+      CONTROL_NODES: "http://node1:8080,http://node2:8080,http://node3:8080,http://node4:8080,http://node5:8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - node1
+      - node2
+      - node3
+      - node4
+      - node5
 
   data-plane:
     build: .

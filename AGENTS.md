@@ -6,10 +6,11 @@ This file provides guidance to AI coding agents when working with code in this r
 
 auditory is a distributed audit log. The module is `github.com/IsaacDSC/auditory` (Go 1.26). HTTP uses the standard library. The persisted Raft log is the WAL. The leader publishes Parquet to an S3-compatible bucket with the AWS SDK.
 
-Two binaries share `internal/` and `pkg/`:
+Three binaries share `internal/` and `pkg/`:
 
-- **Node** (`cmd/node`) is one member of the 5-node Raft cluster. Any node accepts `POST /audit` and `POST /audit/bulk`. A follower forwards the write to the leader over gRPC. Success is returned only after the majority commits the WAL entry.
-- **Data plane** (`cmd/data-plane`) is a reverse proxy. It posts `http_request` before calling the target and `http_response` before returning the response. A failed commit answers `503` and `audit commit failed`.
+- **Node** (`cmd/node`) is one member of the 5-node Raft cluster. Any node accepts `POST /audit` and `POST /audit/bulk`. A follower forwards the write to the leader over gRPC. Success is returned only after the majority commits the WAL entry. Node HTTP has no authentication and stays on the compose network.
+- **Control plane** (`cmd/control-plane`) is the project entry. `CONTROL_PROJECTS` and `CONTROL_NODES` are required. `GET /ping` without `Authorization` answers `pong` and does not call a node. Other calls need Basic Auth from that catalog. After auth, `POST /audit`, `POST /audit/bulk`, and `GET /ping` are forwarded to the next node, without the `Authorization` header. A missing or invalid credential answers `401`, `unauthorized`, and `WWW-Authenticate: Basic realm="auditory"`.
+- **Data plane** (`cmd/data-plane`) is a reverse proxy. It posts `http_request` before calling the target and `http_response` before returning the response. A failed commit answers `503` and `audit commit failed`. It still calls a node directly and does not use the control plane.
 
 The root `main.go` is a scratch program. It is not a service entrypoint. `cmd/echo` answers the received request and is used by compose.
 
@@ -17,6 +18,7 @@ The root `main.go` is a scratch program. It is not a service entrypoint. `cmd/ec
 
 ```sh
 go run ./cmd/node                   # one cluster node; NODE_ID and NODE_PEERS are required
+CONTROL_PROJECTS='{"local":[{"user":"local","pass":"local"}]}' CONTROL_NODES=http://localhost:8080 PORT=8083 go run ./cmd/control-plane
 TARGET_URL=http://localhost:8081 AUDIT_URL=http://localhost:8080 go run ./cmd/data-plane
 make run                            # 5 nodes, MinIO, echo, data plane
 make load                           # Vegeta against node1; writes docs/perf/001-carga-e-custo.md
@@ -36,7 +38,8 @@ Local object storage uses the defaults in `internal/cfg/app.go`: endpoint `http:
 - **`NODE_PEERS`** is `id=raftAddr=grpcAddr` separated by commas, including the local node. Only node 1 sets `NODE_BOOTSTRAP=true`, and bootstrap runs only when `data/<node-id>/` has no log yet.
 - **WAL path** is `data/<node-id>/`, relative to the process working directory, unless `NODE_DATA_DIR` is set. Compose mounts `/data` and sets `NODE_DATA_DIR=/data`.
 - **Data plane** requires `TARGET_URL` and `AUDIT_URL` and exits if either is missing. `PORT` defaults to `8080` and is prefixed with `:`. It calls `cfg.InitConfig` so `APP_REPLACED_AUDIT` is read. The default mask text is `[REDACTED]`.
-- **No route checks auth.**
+- **Control plane** exits when `CONTROL_PROJECTS` or `CONTROL_NODES` is missing or invalid, including a repeated user. `PORT` defaults to `8080`. Compose publishes it on `localhost:8080` with user `local` and password `local`.
+- **Node routes still check no auth.** The project does not call the node on the host.
 - **The cluster does not deduplicate.** Replaying the same event writes another index.
 - **Commit timeout** is 5s and has no env. No majority or timeout returns `409` and `commit unavailable`. A follower that cannot reach the leader returns `503` and `leader unavailable`.
 
@@ -64,7 +67,7 @@ Data plane: `cmd/data-plane/main.go` parses `TARGET_URL` and `AUDIT_URL` and ser
 
 `HttpOnCallService` takes the client id from `X-Client-ID` (or `unknown`), the request id from `X-Request-ID` (or a generated `20060102150405.000000000`), and the correlation id from `X-Correlation-ID` (or `unknown`). It masks headers and query names listed in `APP_REPLACED_AUDIT` (comma-separated, case-insensitive).
 
-Compose publishes node 1 on `localhost:8080` and the data plane on `localhost:8082`. Each node and MinIO are limited to 0.5 CPU and 512 MiB. `make load` measures the highest rate at which every write of that step was committed, and only while node 1 is the leader. The report records average CPU, max memory, and disk for each node and MinIO. There is no cloud price.
+Compose publishes the control plane on `localhost:8080` and the data plane on `localhost:8082`. Node HTTP is not published. Each node, the control plane, and MinIO are limited to 0.5 CPU and 512 MiB. `make load` calls the control plane with `LOAD_USER` and `LOAD_PASS`, measures the highest rate at which every write of that step was committed, and only while node 1 is the leader. The report records average CPU, max memory, and disk for each node, MinIO, and the control plane. There is no cloud price.
 
 Cross-cutting packages: `pkg/clock` (`Now` and `SetNow`, UTC), `pkg/mu` (mutex per key), `pkg/ctxkey` (client id, request id, correlation id on the context).
 

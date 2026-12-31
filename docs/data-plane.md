@@ -2,7 +2,7 @@
 
 O data plane é um proxy HTTP. Ele fica na frente de um serviço e grava no cluster de auditoria o request e a response de cada chamada. O cliente passa a chamar o proxy. O proxy fala com o cluster e com o serviço de destino.
 
-No ambiente local, o proxy escuta em `http://localhost:8082`. O cluster escuta em `http://localhost:8080`. O destino do compose é o eco, que devolve o método, o caminho e o corpo recebidos.
+No ambiente local, o proxy escuta em `http://localhost:8082`. O Control Plane escuta em `http://localhost:8080` e exige Basic Auth. O cluster fica na rede interna, e o data plane envia o evento a `http://node1:8080`. O destino do compose é o eco, que devolve o método, o caminho e o corpo recebidos.
 
 ## Para que serve
 

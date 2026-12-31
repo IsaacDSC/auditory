@@ -1,6 +1,6 @@
 # 002 — Control Plane autenticado como porta de entrada do cluster
 
-- **Status:** Pronta para implementar
+- **Status:** Implementada
 - **Autor:** IsaacDSC
 - **Data:** 2026-12-30
 - **RFC relacionada:** [RFC 002](../rfc/002-control-plane-auth.md)
