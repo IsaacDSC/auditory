@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -33,6 +34,12 @@ type totals struct {
 }
 
 func main() {
+	user := os.Getenv("LOAD_USER")
+	pass := os.Getenv("LOAD_PASS")
+	if user == "" || pass == "" {
+		fmt.Fprintln(os.Stderr, "LOAD_USER and LOAD_PASS are required")
+		os.Exit(1)
+	}
 	base := envOr("LOAD_URL", "http://localhost:8080")
 	if err := waitLeader(base); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -66,7 +73,7 @@ func main() {
 			switched = true
 			break
 		}
-		metrics := attack(base, rate, &switched)
+		metrics := attack(base, user, pass, rate, &switched)
 		last = metrics
 		if switched {
 			break
@@ -102,12 +109,12 @@ Ultima etapa: requests %d, success %.2f, latencia media %s.
 
 ## Recurso observado
 
-CPU media, memoria maxima e disco de cada no e do MinIO.
+CPU media, memoria maxima e disco de cada no, do MinIO e do Control Plane.
 
 | Servico | CPU | memoria | disco |
 | --- | --- | --- | --- |
 %s
-total: CPU %.2f%%, memoria %.2f MiB, disco %.2f MiB. O total e a soma dos 5 nos mais o MinIO.
+total: CPU %.2f%%, memoria %.2f MiB, disco %.2f MiB. O total e a soma dos 5 nos, do MinIO e do Control Plane.
 
 Custo operacional local: a conta usa o CPU, a memoria e o disco observados. Nao ha preco de nuvem.
 `, limitLine, switchLine, best, last.Requests, last.Success, last.Latencies.Mean, resources, sum.cpu, sum.mem, sum.disk)
@@ -121,7 +128,7 @@ Custo operacional local: a conta usa o CPU, a memoria e o disco observados. Nao 
 	fmt.Print(report)
 }
 
-func attack(base string, rate int, switched *bool) vegeta.Metrics {
+func attack(base, user, pass string, rate int, switched *bool) vegeta.Metrics {
 	body, _ := json.Marshal(map[string]any{
 		"metadata": map[string]any{
 			"key":        "load",
@@ -137,6 +144,7 @@ func attack(base string, rate int, switched *bool) vegeta.Metrics {
 			"Content-Type":     []string{"application/json"},
 			"X-Request-ID":     []string{"load-req"},
 			"X-Correlation-ID": []string{"load-corr"},
+			"Authorization":    []string{basicAuth(user, pass)},
 		},
 	})
 	attacker := vegeta.NewAttacker()
@@ -167,6 +175,7 @@ func attack(base string, rate int, switched *bool) vegeta.Metrics {
 			"Content-Type":     []string{"application/json"},
 			"X-Request-ID":     []string{"load-bulk"},
 			"X-Correlation-ID": []string{"load-corr"},
+			"Authorization":    []string{basicAuth(user, pass)},
 		},
 	})
 	for res := range attacker.Attack(bulkTarget, vegeta.Rate{Freq: rate, Per: time.Second}, 3*time.Second, "bulk") {
@@ -244,7 +253,7 @@ func collect(samples map[string][]sample) {
 }
 
 func summarize(samples map[string][]sample) (string, totals) {
-	order := []string{"node1", "node2", "node3", "node4", "node5", "MinIO"}
+	order := []string{"node1", "node2", "node3", "node4", "node5", "MinIO", "control-plane"}
 	var b strings.Builder
 	var sum totals
 	for _, name := range order {
@@ -270,6 +279,9 @@ func summarize(samples map[string][]sample) (string, totals) {
 }
 
 func diskMiB(name string) float64 {
+	if name == "control-plane" {
+		return 0
+	}
 	container := "auditory-" + name + "-1"
 	path := "/data"
 	if name == "MinIO" {
@@ -301,9 +313,15 @@ func serviceName(container string) string {
 		return "node5"
 	case strings.Contains(container, "minio") && !strings.Contains(container, "init"):
 		return "MinIO"
+	case strings.Contains(container, "control-plane"):
+		return "control-plane"
 	default:
 		return ""
 	}
+}
+
+func basicAuth(user, pass string) string {
+	return "Basic " + base64.StdEncoding.EncodeToString([]byte(user+":"+pass))
 }
 
 func parseMiB(raw string) float64 {

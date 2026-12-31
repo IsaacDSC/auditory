@@ -1,0 +1,62 @@
+info:
+  name: POST audit bulk com auth
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{controlUrl}}/audit/bulk"
+  auth:
+    type: basic
+    username: "{{controlUser}}"
+    password: "{{controlPass}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-control-bulk
+    - name: X-Correlation-ID
+      value: corr-bruno-control-bulk
+  body:
+    type: json
+    data: |-
+      {
+        "events": [
+          {
+            "metadata": {
+              "key": "user:123",
+              "event_name": "user.created",
+              "request_id": "req-bruno-control-bulk-1",
+              "correlation_id": "corr-bruno-control-bulk"
+            },
+            "data": { "n": 1 }
+          },
+          {
+            "metadata": {
+              "key": "user:123",
+              "event_name": "user.created",
+              "request_id": "req-bruno-control-bulk-2",
+              "correlation_id": "corr-bruno-control-bulk"
+            },
+            "data": { "n": 2 }
+          }
+        ]
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("bulk autenticado retorna o intervalo", function () {
+          const body = bodyJson();
+          expect(res.getStatus()).to.equal(201);
+          expect(body.last_index).to.equal(body.first_index + 1);
+        });
+
+settings:
+  encodeUrl: true

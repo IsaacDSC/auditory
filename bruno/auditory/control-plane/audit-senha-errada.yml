@@ -1,0 +1,36 @@
+info:
+  name: POST audit senha errada
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{controlUrl}}/audit"
+  auth:
+    type: basic
+    username: "{{controlUser}}"
+    password: errada
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "user:123",
+          "event_name": "user.created",
+          "request_id": "req-bruno-control-401-pass",
+          "correlation_id": "corr-bruno-control-401-pass"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true

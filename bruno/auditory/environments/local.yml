@@ -2,5 +2,11 @@ name: local
 variables:
   - name: nodeUrl
     value: http://localhost:8080
+  - name: controlUrl
+    value: http://localhost:8083
   - name: proxyUrl
     value: http://localhost:8082
+  - name: controlUser
+    value: local
+  - name: controlPass
+    value: local
