@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -53,15 +54,49 @@ type testCluster struct {
 	addrs   []string
 }
 
-func freeAddr(t *testing.T) string {
+func reserveAddrs(t *testing.T, n int) []string {
 	t.Helper()
-	lis, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
+	held := make([]net.Listener, 0, n)
+	addrs := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		lis, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			for _, open := range held {
+				_ = open.Close()
+			}
+			t.Fatal(err)
+		}
+		held = append(held, lis)
+		addrs = append(addrs, lis.Addr().String())
 	}
-	addr := lis.Addr().String()
-	_ = lis.Close()
-	return addr
+	for _, lis := range held {
+		_ = lis.Close()
+	}
+	return addrs
+}
+
+func addrInUse(err error) bool {
+	return err != nil && strings.Contains(err.Error(), "address already in use")
+}
+
+func nodeMux(node *cluster.Node) *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc(handle.Health())
+	mux.HandleFunc(handle.AuditStore(node))
+	mux.HandleFunc(handle.AuditBulk(node))
+	mux.HandleFunc(handle.ManualBackup(node))
+	mux.HandleFunc(handle.ManualStore(node))
+	return mux
+}
+
+func serveHTTP(addr string, handler http.Handler) (*http.Server, error) {
+	lis, err := net.Listen("tcp", addr)
+	if err != nil {
+		return nil, err
+	}
+	srv := &http.Server{Handler: handler}
+	go func() { _ = srv.Serve(lis) }()
+	return srv, nil
 }
 
 func startCluster(t *testing.T, bucket *memBucket, mergePeriod time.Duration, mergeBytes int) *testCluster {
@@ -69,16 +104,46 @@ func startCluster(t *testing.T, bucket *memBucket, mergePeriod time.Duration, me
 	if bucket == nil {
 		bucket = &memBucket{objects: map[string][]byte{}}
 	}
+	var last error
+	for attempt := 0; attempt < 8; attempt++ {
+		c, err := bootCluster(t, bucket, mergePeriod, mergeBytes)
+		if err == nil {
+			t.Cleanup(c.close)
+			deadline := time.Now().Add(15 * time.Second)
+			for time.Now().Before(deadline) {
+				if c.leaderIndex() >= 0 {
+					return c
+				}
+				time.Sleep(50 * time.Millisecond)
+			}
+			t.Fatal("leader not elected")
+			return c
+		}
+		if c != nil {
+			c.close()
+		}
+		last = err
+		if !addrInUse(err) {
+			t.Fatal(err)
+		}
+	}
+	t.Fatalf("start cluster: %v", last)
+	return nil
+}
+
+func bootCluster(t *testing.T, bucket *memBucket, mergePeriod time.Duration, mergeBytes int) (*testCluster, error) {
+	t.Helper()
 	dir := t.TempDir()
+	addrs := reserveAddrs(t, 15)
 	peers := make([]cluster.Peer, 5)
 	httpAddrs := make([]string, 5)
 	for i := 0; i < 5; i++ {
 		peers[i] = cluster.Peer{
 			ID:       fmt.Sprintf("node%d", i+1),
-			RaftAddr: freeAddr(t),
-			GRPCAddr: freeAddr(t),
+			RaftAddr: addrs[i*3],
+			GRPCAddr: addrs[i*3+1],
 		}
-		httpAddrs[i] = freeAddr(t)
+		httpAddrs[i] = addrs[i*3+2]
 	}
 
 	c := &testCluster{bucket: bucket, dir: dir, peers: peers, addrs: httpAddrs}
@@ -96,31 +161,18 @@ func startCluster(t *testing.T, bucket *memBucket, mergePeriod time.Duration, me
 			Objects:     bucket,
 		})
 		if err != nil {
-			t.Fatalf("start %s: %v", peers[i].ID, err)
+			return c, fmt.Errorf("start %s: %w", peers[i].ID, err)
 		}
-		mux := http.NewServeMux()
-		mux.HandleFunc(handle.Health())
-		mux.HandleFunc(handle.AuditStore(node))
-		mux.HandleFunc(handle.AuditBulk(node))
-		mux.HandleFunc(handle.ManualBackup(node))
-		mux.HandleFunc(handle.ManualStore(node))
-		srv := &http.Server{Addr: httpAddrs[i], Handler: mux}
-		go func() { _ = srv.ListenAndServe() }()
+		srv, err := serveHTTP(httpAddrs[i], nodeMux(node))
+		if err != nil {
+			c.nodes = append(c.nodes, node)
+			return c, fmt.Errorf("listen %s: %w", peers[i].ID, err)
+		}
 		c.nodes = append(c.nodes, node)
 		c.servers = append(c.servers, srv)
 		c.urls = append(c.urls, "http://"+httpAddrs[i])
 	}
-	t.Cleanup(c.close)
-
-	deadline := time.Now().Add(15 * time.Second)
-	for time.Now().Before(deadline) {
-		if c.leaderIndex() >= 0 {
-			return c
-		}
-		time.Sleep(50 * time.Millisecond)
-	}
-	t.Fatal("leader not elected")
-	return c
+	return c, nil
 }
 
 func (c *testCluster) leaderIndex() int {
@@ -154,29 +206,46 @@ func (c *testCluster) restart(t *testing.T, i int) {
 	addr := c.addrs[i]
 	_ = c.servers[i].Close()
 	_ = c.nodes[i].Shutdown()
-	node, err := cluster.Start(cluster.Config{
-		ID:          c.peers[i].ID,
-		HTTPAddr:    addr,
-		RaftAddr:    c.peers[i].RaftAddr,
-		GRPCAddr:    c.peers[i].GRPCAddr,
-		DataDir:     c.dir,
-		Peers:       c.peers,
-		Bootstrap:   true,
-		MergePeriod: time.Hour,
-		MergeBytes:  8388608,
-		Objects:     c.bucket,
-	})
-	if err != nil {
-		t.Fatalf("restart %s: %v", c.peers[i].ID, err)
+	var node *cluster.Node
+	var srv *http.Server
+	var last error
+	for attempt := 0; attempt < 20; attempt++ {
+		started, err := cluster.Start(cluster.Config{
+			ID:          c.peers[i].ID,
+			HTTPAddr:    addr,
+			RaftAddr:    c.peers[i].RaftAddr,
+			GRPCAddr:    c.peers[i].GRPCAddr,
+			DataDir:     c.dir,
+			Peers:       c.peers,
+			Bootstrap:   true,
+			MergePeriod: time.Hour,
+			MergeBytes:  8388608,
+			Objects:     c.bucket,
+		})
+		if err != nil {
+			last = err
+			if addrInUse(err) {
+				time.Sleep(50 * time.Millisecond)
+				continue
+			}
+			t.Fatalf("restart %s: %v", c.peers[i].ID, err)
+		}
+		srv, err = serveHTTP(addr, nodeMux(started))
+		if err != nil {
+			_ = started.Shutdown()
+			last = err
+			if addrInUse(err) {
+				time.Sleep(50 * time.Millisecond)
+				continue
+			}
+			t.Fatalf("restart %s: %v", c.peers[i].ID, err)
+		}
+		node = started
+		break
 	}
-	mux := http.NewServeMux()
-	mux.HandleFunc(handle.Health())
-	mux.HandleFunc(handle.AuditStore(node))
-	mux.HandleFunc(handle.AuditBulk(node))
-	mux.HandleFunc(handle.ManualBackup(node))
-	mux.HandleFunc(handle.ManualStore(node))
-	srv := &http.Server{Addr: addr, Handler: mux}
-	go func() { _ = srv.ListenAndServe() }()
+	if node == nil {
+		t.Fatalf("restart %s: %v", c.peers[i].ID, last)
+	}
 	c.nodes[i] = node
 	c.servers[i] = srv
 	deadline := time.Now().Add(15 * time.Second)
@@ -185,5 +254,18 @@ func (c *testCluster) restart(t *testing.T, i int) {
 			return
 		}
 		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+func TestReserveAddrsAreUnique(t *testing.T) {
+	for i := 0; i < 500; i++ {
+		addrs := reserveAddrs(t, 15)
+		seen := make(map[string]struct{}, len(addrs))
+		for _, addr := range addrs {
+			if _, ok := seen[addr]; ok {
+				t.Fatalf("porta repetida %s", addr)
+			}
+			seen[addr] = struct{}{}
+		}
 	}
 }

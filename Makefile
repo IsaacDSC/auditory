@@ -23,7 +23,7 @@ test:
 # Run linter (golangci-lint)
 lint:
 	@echo "Running linter..."
-	GOTOOLCHAIN=go1.26.0 golangci-lint run ./...
+	GOTOOLCHAIN=go1.26.12 golangci-lint run ./...
 
 # Format code
 fmt:
