@@ -6,10 +6,6 @@ info:
 http:
   method: GET
   url: "{{nodeUrl}}/ping"
-  auth:
-    type: basic
-    username: "{{controlUser}}"
-    password: "{{controlPass}}"
 
 runtime:
   assertions:

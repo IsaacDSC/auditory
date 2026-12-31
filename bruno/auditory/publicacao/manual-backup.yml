@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "http://node1:8080/manual-backup"
+  url: "{{nodeUrl}}/manual-backup"
 
 runtime:
   scripts:

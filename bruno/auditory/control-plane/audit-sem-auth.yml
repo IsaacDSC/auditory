@@ -1,0 +1,39 @@
+info:
+  name: POST audit sem auth
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{controlUrl}}/audit"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "user:123",
+          "event_name": "user.created",
+          "request_id": "req-bruno-control-401",
+          "correlation_id": "corr-bruno-control-401"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+  scripts:
+    - type: tests
+      code: |-
+        test("sem auth o control plane responde 401", function () {
+          expect(res.getStatus()).to.equal(401);
+          expect(String(res.getBody()).trim()).to.equal("unauthorized");
+        });
+
+settings:
+  encodeUrl: true

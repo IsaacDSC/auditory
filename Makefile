@@ -13,7 +13,7 @@ run:
 # Load test against the compose cluster. Writes docs/perf/001-carga-e-custo.md
 load:
 	docker compose up -d --build
-	LOAD_USER=local LOAD_PASS=local go run ./cmd/load
+	LOAD_URL=http://localhost:8083 LOAD_USER=local LOAD_PASS=local go run ./cmd/load
 
 # Run tests without the load scenarios. `go test -v -race ./...` still runs them.
 test:

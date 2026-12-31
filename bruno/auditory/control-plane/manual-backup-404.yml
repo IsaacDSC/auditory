@@ -1,0 +1,28 @@
+info:
+  name: POST manual-backup nao e repassado
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{controlUrl}}/manual-backup"
+  auth:
+    type: basic
+    username: "{{controlUser}}"
+    password: "{{controlPass}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+  scripts:
+    - type: tests
+      code: |-
+        test("rota manual autenticada responde 404", function () {
+          expect(res.getStatus()).to.equal(404);
+          expect(String(res.getBody()).trim()).to.equal("not found");
+        });
+
+settings:
+  encodeUrl: true

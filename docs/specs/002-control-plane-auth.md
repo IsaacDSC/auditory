@@ -29,7 +29,7 @@ Objetivos:
 - Responder `401` e `WWW-Authenticate: Basic realm="auditory"` quando a credencial falta ou não confere.
 - Fazer rodízio entre os nós. Tentar o próximo só quando a conexão falha antes da resposta HTTP.
 - Responder `503` e `cluster unavailable` quando nenhum nó puder ser chamado, ou quando a resposta não chegar em 6s depois do envio.
-- Publicar o Control Plane em `localhost:8080` e deixar de publicar o HTTP do nó.
+- Publicar o Control Plane em `localhost:8083`. O nó 1 continua publicado em `localhost:8080`, sem auth, para o teste local.
 - Fazer `make load` chamar o Control Plane com Basic Auth e incluir esse processo no relatório de recurso.
 
 Não-objetivos:
@@ -45,7 +45,7 @@ Não-objetivos:
 
 ## 3. Solução
 
-`cmd/control-plane` lê o cadastro JSON e a lista de nós, e só então escuta HTTP. `GET /ping` responde no próprio processo. As outras rotas exigem Basic Auth. Com credencial válida, `POST /audit`, `POST /audit/bulk` e `GET /ping` seguem ao próximo nó do rodízio. O nó devolve status, headers e corpo, e o Control Plane repassa essa resposta. O compose publica o Control Plane em `localhost:8080`. O HTTP do nó fica só na rede interna. O data plane continua com `AUDIT_URL=http://node1:8080`.
+`cmd/control-plane` lê o cadastro JSON e a lista de nós, e só então escuta HTTP. `GET /ping` responde no próprio processo. As outras rotas exigem Basic Auth. Com credencial válida, `POST /audit`, `POST /audit/bulk` e `GET /ping` seguem ao próximo nó do rodízio. O nó devolve status, headers e corpo, e o Control Plane repassa essa resposta. O compose publica o Control Plane em `localhost:8083` e mantém o nó 1 em `localhost:8080` para o teste local sem auth. O data plane continua com `AUDIT_URL=http://node1:8080`.
 
 ## 4. Fluxo
 
@@ -166,13 +166,14 @@ CONTROL_NODES=http://node1:8080,http://node2:8080,http://node3:8080,http://node4
 ### Compose, Bruno e carga
 
 - O serviço `control-plane` usa a mesma imagem, o comando `/control-plane`, `0.5` CPU e `512M`.
-- Publica `8080:8080`.
-- `node1` deixa de publicar `8080:8080`.
+- Publica `8083:8080`.
+- `node1` continua publicando `8080:8080`, sem auth.
 - `data-plane` continua com `AUDIT_URL=http://node1:8080` e publicação `8082:8080`.
 - O cadastro local do compose é `{"local":[{"user":"local","pass":"local"}]}`.
-- O Bruno de escrita, recusa e ping do projeto passa a `http://localhost:8080` com Basic Auth `local` / `local`.
-- `POST /manual-backup` e `POST /manual-store` continuam no nó, só na rede do compose. O Bruno local dessas rotas deixa de chamar o host.
-- `LOAD_URL` continua com default `http://localhost:8080`. A carga envia Basic Auth com `LOAD_USER` e `LOAD_PASS`.
+- O Bruno de escrita, recusa, ping e publicação continua em `http://localhost:8080`, sem auth, apontando para o nó.
+- A pasta `bruno/auditory/control-plane` chama `http://localhost:8083` com Basic Auth `local` / `local`.
+- `POST /manual-backup` e `POST /manual-store` continuam no nó. O Control Plane não encaminha essas rotas.
+- `make load` chama o Control Plane em `http://localhost:8083` com Basic Auth. A carga envia `LOAD_USER` e `LOAD_PASS`.
 - A espera da carga faz `GET /ping` no Control Plane, sem auth, e continua conferindo pelos logs se o nó 1 é o líder.
 - O relatório passa a incluir CPU média, memória máxima e disco do Control Plane. O disco desse processo é `0`, porque ele não monta `/data`. O total soma os 5 nós, o MinIO e o Control Plane.
 
@@ -203,7 +204,7 @@ Ordem na chamada autenticada:
 
 ## 7. Impactos
 
-- `localhost:8080` deixa de ser o nó e passa a ser o Control Plane. Quem chamava o nó nessa porta sem Basic Auth passa a receber `401`.
+- `localhost:8080` continua sendo o nó, sem auth. O Control Plane fica em `localhost:8083` e responde `401` sem Basic Auth.
 - `POST /audit` e `POST /audit/bulk` no nó continuam iguais na rede interna. O data plane não muda de contrato.
 - A senha local do compose fica em texto na env do container.
 - A carga deixa de medir a escrita direta no nó e passa a medir a porta autenticada.

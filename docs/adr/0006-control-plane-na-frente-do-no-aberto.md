@@ -16,4 +16,4 @@ O projeto passa a entrar no cluster pelo Control Plane, com Basic Auth. O HTTP d
 
 ## Consequências
 
-`localhost:8080` deixa de publicar o nó e passa a publicar o Control Plane. O data plane continua chamando o nó sem Basic Auth. A proteção vale para quem entra pela porta do projeto.
+O projeto autenticado entra pelo Control Plane. No compose local, o nó 1 continua publicado em `localhost:8080` sem auth, para o teste direto, e o Control Plane fica em `localhost:8083`. O data plane continua chamando o nó sem Basic Auth.

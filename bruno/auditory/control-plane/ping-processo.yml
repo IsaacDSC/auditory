@@ -1,0 +1,20 @@
+info:
+  name: ping do processo
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{controlUrl}}/ping"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("control plane responde pong sem auth", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(String(res.getBody())).to.equal("pong");
+        });
+
+settings:
+  encodeUrl: true

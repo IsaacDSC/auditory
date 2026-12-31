@@ -8,17 +8,18 @@ Cluster de auditoria. Cada no em `cmd/node` replica o log com Raft. O log persis
 make run
 ```
 
-- Control Plane: `http://localhost:8080`, Basic Auth `local` / `local`
+- No 1 HTTP: `http://localhost:8080`, sem auth, para teste local
+- Control Plane: `http://localhost:8083`, Basic Auth `local` / `local`
 - Data plane: `http://localhost:8082`
 - MinIO: `http://localhost:9000`
 
-O HTTP do no fica so na rede do compose. `POST /audit` e `POST /audit/bulk` no Control Plane respondem sucesso so depois do commit na maioria. `GET /ping` sem auth responde o processo. Com Basic Auth, o ping segue ao no.
+`POST /audit` e `POST /audit/bulk` respondem sucesso so depois do commit na maioria. No Control Plane, `GET /ping` sem auth responde o processo. Com Basic Auth, o ping segue ao no.
 
 So o no 1 sobe com `NODE_BOOTSTRAP=true`. Com o disco vazio, ele grava a configuracao inicial do Raft com os 5 membros de `NODE_PEERS`. Os nos 2 a 5 sobem com a flag em `false` e recebem essa configuracao pela replicacao. No restart, o log ja existe e o bootstrap nao se repete.
 
 ## Bruno
 
-Abra a pasta `bruno/auditory` no Bruno e selecione o environment `local`. A collection cobre ping, escrita, reenvio, bulk, recusas, publicacao e o data plane.
+Abra a pasta `bruno/auditory` no Bruno e selecione o environment `local`. As pastas de ping, escrita, recusas e publicacao chamam o no em `localhost:8080`, sem auth. A pasta `control-plane` chama `localhost:8083` com Basic Auth e o pedido segue ao no. O data plane continua em `localhost:8082`.
 
 ## Carga
 

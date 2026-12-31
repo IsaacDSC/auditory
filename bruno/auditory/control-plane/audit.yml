@@ -1,0 +1,54 @@
+info:
+  name: POST audit com auth
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{controlUrl}}/audit"
+  auth:
+    type: basic
+    username: "{{controlUser}}"
+    password: "{{controlPass}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Request-ID
+      value: req-bruno-control-1
+    - name: X-Correlation-ID
+      value: corr-bruno-control-1
+  body:
+    type: json
+    data: |-
+      {
+        "metadata": {
+          "key": "user:123",
+          "event_name": "user.created",
+          "request_id": "req-bruno-control-1",
+          "correlation_id": "corr-bruno-control-1",
+          "event_at": "2026-12-30T12:00:00Z"
+        },
+        "data": { "name": "Ada" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function bodyJson() {
+          const raw = res.getBody();
+          return typeof raw === "string" ? JSON.parse(raw) : raw;
+        }
+
+        test("escrita autenticada retorna 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+
+        test("escrita devolve o index do commit", function () {
+          const body = bodyJson();
+          expect(body.index).to.be.a("number");
+          expect(body.index).to.be.above(0);
+        });
+
+settings:
+  encodeUrl: true
